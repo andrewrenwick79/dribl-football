@@ -1,0 +1,37 @@
+# One [[team]] block per calendar. Add as many as you like (one per kid / team).
+#
+# Required
+#   name           Calendar name shown in Apple Calendar
+#   file           Feed file name -> https://<you>.github.io/<repo>/<file>
+#   fixtures_page  The Dribl fixtures page URL, copied from your browser's address bar
+#                  after filtering to your season + club (+ competition/league if you like).
+#                  e.g. https://fsc.dribl.com/fixtures/?season=XXXX&club=YYYY&competition=ZZZZ
+#
+# Pick your team (run:  python dribl_calendar.py find-teams "<fixtures_page>")
+#   team           Team ID from find-teams (most reliable), or
+#   team_name      Text that appears in the team's name, e.g. "U14 Girls Div 1"
+#
+# Optional
+#   duration       Game length in minutes for the calendar block (default 90)
+#   alert_minutes  Reminder before kick-off, 0 = none (Apple only keeps it if you untick
+#                  "Remove alerts" when subscribing on the Mac)
+#   title_style    "opponent" -> "⚽ v Corrimal Rangers (H)"   |   "full" -> "Home Team v Away Team"
+#   strip          List of text to remove from team names, e.g. ["Football Club", "FC "]
+#   tenant         Only if the automatic lookup fails (see README)
+#   active         false = stop fetching but keep the feed online (end of season)
+
+[site]
+# Your GitHub Pages address (used to build the one-tap subscribe page)
+base_url = "https://YOUR-GITHUB-USERNAME.github.io/dribl-calendar/"
+
+[[team]]
+name = "My Team"
+file = "my-team.ics"
+fixtures_page = "https://YOURASSOCIATION.dribl.com/fixtures/?season=SEASON_ID&club=CLUB_ID"
+team = ""
+team_name = ""
+duration = 70
+alert_minutes = 0
+title_style = "opponent"
+strip = []
+active = true
