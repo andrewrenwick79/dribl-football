@@ -1,0 +1,46 @@
+name: Sync Dribl fixtures
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+  push:
+    paths: ["teams.toml", "dribl_calendar.py"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build calendar feeds
+        run: python dribl_calendar.py build
+      - name: Publish changes
+        if: always()
+        run: |
+          git add docs
+          if git diff --cached --quiet; then
+            echo "No fixture changes."
+          else
+            git config user.name  "dribl-calendar-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Fixtures updated $(TZ=Australia/Sydney date '+%a %d %b %H:%M')"
+            git push
+          fi
+      - name: Keep schedule alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync.yml/enable" || true
