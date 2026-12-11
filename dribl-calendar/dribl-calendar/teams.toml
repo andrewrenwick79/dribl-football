@@ -25,9 +25,9 @@
 base_url = "https://YOUR-GITHUB-USERNAME.github.io/dribl-calendar/"
 
 [[team]]
-name = "My Team"
+name = "Illawarra Stingrays U15 GYL"
 file = "my-team.ics"
-fixtures_page = "https://YOURASSOCIATION.dribl.com/fixtures/?season=SEASON_ID&club=CLUB_ID"
+fixtures_page = "https://competitions.footballnsw.com.au/fixtures?date_range=default&season=gld4P5BdW5&competition=3vmZv31Mmq&league=4KLpo2xDKq&club=Bjman55NRq&timezone=Australia%2FSydney"
 team = ""
 team_name = ""
 duration = 70
