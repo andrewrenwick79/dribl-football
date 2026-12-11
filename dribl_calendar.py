@@ -24,7 +24,9 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from string import Template
 from urllib.parse import parse_qs, urlencode, urlsplit
+from zoneinfo import ZoneInfo
 
 API = "https://mc-api.dribl.com/api"
 ROOT = Path(__file__).resolve().parent
@@ -201,6 +203,13 @@ class Event:
     url: str
     geo: tuple[float, float] | None
     cancelled: bool
+    # plain fields for the web page
+    side: str = "home"
+    opponent: str = ""
+    round: str = ""
+    ground: str = ""
+    competition: str = ""
+    score: tuple | None = None   # (us, them) once played
 
 
 def to_event(fx: dict, team: Team) -> Event | None:
@@ -259,6 +268,12 @@ def to_event(fx: dict, team: Team) -> Event | None:
         url=match_url,
         geo=(lat, lon) if lat is not None and lon is not None else None,
         cancelled=cancelled,
+        side=side,
+        opponent=away if side == "home" else home,
+        round=a.get("full_round") or "",
+        ground=", ".join(p for p in (ground, fld) if p),
+        competition=a.get("competition_name") or "",
+        score=((hs, as_) if side == "home" else (as_, hs)) if played else None,
     )
 
 
@@ -334,40 +349,220 @@ def write_if_changed(path: Path, ics: str) -> bool:
 
 
 # --------------------------------------------------------------------------- subscribe page
-def write_index(site: dict, teams: list[Team]) -> None:
+SYDNEY = ZoneInfo("Australia/Sydney")
+
+PAGE = Template("""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#182652">
+<title>$title</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#182652;--navy-deep:#111c3d;--pink:#d01c5f;--pink-dark:#a8124a;--ink:#1f2732;
+  --muted:#5b6577;--paper:#f7f7f7;--line:#e2e5eb;--display:"Oswald","Arial Narrow",sans-serif;
+  --body:"Raleway",-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--body);
+  font-variant-numeric:lining-nums tabular-nums}
+a{color:var(--pink-dark)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.25rem}
+
+.band{background:var(--navy);color:#fff;padding:3rem 0 4.5rem;border-bottom:6px solid var(--pink)}
+h1{font:600 clamp(2.4rem,9vw,3.6rem)/1.02 var(--display);margin:0 0 1rem;letter-spacing:-.005em}
+.lede{margin:0;max-width:32rem;color:#cdd3e4;font-size:1.05rem}
+
+.next{background:var(--pink);color:#fff;margin:-3rem 0 2.5rem;padding:1.5rem 1.5rem 1.4rem;border-radius:4px}
+.next h2{font:600 1rem/1 var(--body);margin:0 0 .9rem;color:#ffd6e4}
+.next .when{font:500 clamp(1.9rem,7vw,2.4rem)/1.05 var(--display);margin:0}
+.next .vs{font:600 1.3rem/1.3 var(--body);margin:.35rem 0 .8rem}
+.next .where{margin:0;color:#ffe3ec}
+.next a{color:#fff;font-weight:600}
+
+section{margin-bottom:3rem}
+h2.sec{font:600 1.6rem/1.15 var(--display);color:var(--navy);margin:0 0 1rem}
+h3.team{font:600 1.15rem/1.3 var(--body);color:var(--navy);margin:0 0 .75rem}
+
+.btn{display:block;text-align:center;text-decoration:none;font:700 1rem/1.2 var(--body);
+  padding:1rem 1.1rem;border-radius:4px}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-deep)}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.4rem}
+.alt .btn:last-child:nth-child(odd){grid-column:1/-1}
+.alt .btn{display:flex;align-items:center;justify-content:center;background:#fff;color:var(--navy);
+  border:2px solid var(--navy);padding:.75rem;font-size:.95rem;min-height:3.25rem}
+.alt .btn:hover{background:#eef0f6}
+.hint{font-size:.9rem;color:var(--muted);margin:.55rem 0 0}
+.copy{display:flex;gap:.5rem;margin-top:1.4rem}
+.copy input{flex:1;min-width:0;font:400 .85rem/1 var(--body);color:var(--muted);background:#fff;
+  border:1px solid var(--line);border-radius:4px;padding:.7rem}
+.copy button{font:700 .9rem/1 var(--body);color:var(--navy);background:none;border:2px solid var(--navy);
+  border-radius:4px;padding:0 1rem;cursor:pointer;white-space:nowrap}
+
+.fixtures{list-style:none;margin:0;padding:0;background:#fff;border-radius:4px;border:1px solid var(--line)}
+.fixtures li{display:grid;grid-template-columns:2.6rem 1fr auto;gap:0 .9rem;align-items:start;
+  padding:.9rem 1rem;border-top:1px solid var(--line)}
+.fixtures li:first-child{border-top:0}
+.rd{font:500 1.5rem/1.1 var(--display);color:#9aa3b5;text-align:right}
+.opp{font-weight:700;display:block;line-height:1.35}
+.meta{display:block;font-size:.88rem;color:var(--muted);line-height:1.45;margin-top:.15rem}
+.ha{font-size:.85rem;font-weight:700;padding-top:.1rem;white-space:nowrap}
+.home .ha{color:var(--pink-dark)}
+.home .ha::before{content:"";display:inline-block;width:.55rem;height:.55rem;background:var(--pink);
+  border-radius:1px;margin-right:.4rem;vertical-align:.05rem}
+.away .ha{color:var(--muted)}
+.past{opacity:.6}
+.past .rd{color:#c3c9d4}
+.res{font:500 1.05rem/1.2 var(--display);color:var(--navy);white-space:nowrap}
+.off .opp{text-decoration:line-through}
+.empty{background:#fff;border:1px dashed #c8cdd8;border-radius:4px;padding:1.25rem;color:var(--muted)}
+
+footer{color:var(--muted);font-size:.85rem;padding:0 0 3rem}
+@media (max-width:420px){.fixtures li{grid-template-columns:2rem 1fr auto;padding:.85rem .8rem}.rd{font-size:1.25rem}}
+@media (prefers-reduced-motion:no-preference){.btn,.copy button{transition:background-color .15s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>$heading</h1>
+    <p class="lede">$lede</p>
+  </div>
+</header>
+<main class="wrap">
+$body
+</main>
+<footer class="wrap">
+  <p>Games come from the Football NSW match centre and are checked every two hours.
+  A subscribed calendar picks up changes on its own, so there's nothing to re-download.</p>
+</footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var input = document.getElementById(b.dataset.copy);
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 2000); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(input.value).then(done, function () { input.select(); }); }
+    else { input.select(); document.execCommand('copy'); done(); }
+  });
+});
+</script>
+</body>
+</html>
+""")
+
+
+def _day(dt: datetime) -> str:
+    return f"{dt:%a} {dt.day} {dt:%b}"
+
+
+def _time(dt: datetime) -> str:
+    return f"{dt.hour % 12 or 12}:{dt:%M}{'am' if dt.hour < 12 else 'pm'}"
+
+
+def _h(s: object) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def _round_no(label: str) -> str:
+    m = re.fullmatch(r"\s*Round\s+(\d+)\s*", label or "")
+    return m.group(1) if m else ""
+
+
+def _team_block(t: Team, events: list[Event] | None, base: str, many: bool, now: datetime) -> str:
+    https = base + t.file
+    webcal = re.sub(r"^https?://", "webcal://", https)
+    gcal = "https://calendar.google.com/calendar/render?" + urlencode({"cid": webcal})
+    live = "https://outlook.live.com/calendar/0/addfromweb?" + urlencode({"url": https, "name": t.name})
+    work = "https://outlook.office.com/calendar/0/addfromweb?" + urlencode({"url": https, "name": t.name})
+    slug = re.sub(r"[^a-z0-9]+", "-", t.file.lower()).strip("-")
+    out = []
+
+    games = sorted(events or [], key=lambda e: e.start)
+    nxt = next((e for e in games if e.end > now and not e.cancelled), None)
+    if nxt:
+        st = nxt.start.astimezone(SYDNEY)
+        link = f'<p class="where"><a href="{_h(nxt.url)}">Match details</a></p>' if nxt.url else ""
+        out.append(f"""<section class="next" aria-labelledby="next-{slug}">
+  <h2 id="next-{slug}">Next game{' for ' + _h(t.name) if many else ''}</h2>
+  <p class="when">{_h(_day(st))}, {_h(_time(st))}</p>
+  <p class="vs">v {_h(nxt.opponent)}</p>
+  <p class="where">{'Home' if nxt.side == 'home' else 'Away'} at {_h(nxt.ground)}</p>
+  {link}
+</section>""")
+
+    out.append(f"""<section aria-labelledby="add-{slug}">
+  <h2 class="sec" id="add-{slug}">Add the games to your calendar</h2>
+  {f'<h3 class="team">{_h(t.name)}</h3>' if many else ''}
+  <a class="btn primary" href="{_h(webcal)}">Add to Apple Calendar</a>
+  <p class="hint">For iPhone, iPad and Mac. Changes show up within a few hours.</p>
+  <div class="alt">
+    <a class="btn" href="{_h(gcal)}" target="_blank" rel="noopener">Google Calendar</a>
+    <a class="btn" href="{_h(live)}" target="_blank" rel="noopener">Outlook</a>
+    <a class="btn" href="{_h(work)}" target="_blank" rel="noopener">Outlook for work or school</a>
+  </div>
+  <p class="hint">Google can take up to a day to show changes, and it has to be added from a computer.</p>
+  <div class="copy">
+    <input id="url-{slug}" readonly value="{_h(https)}" aria-label="Calendar link for {_h(t.name)}">
+    <button type="button" data-copy="url-{slug}">Copy link</button>
+  </div>
+  <p class="hint">Any other calendar app: paste this link where it offers to subscribe to a calendar.</p>
+</section>""")
+
+    if games:
+        year = games[0].start.astimezone(SYDNEY).year
+        rows = []
+        for e in games:
+            st = e.start.astimezone(SYDNEY)
+            cls = [e.side, "past" if e.end <= now else "", "off" if e.cancelled else ""]
+            rd = _round_no(e.round)
+            when = f"{_day(st)}, {_time(st)}"
+            extra = f" ({_h(e.round)})" if e.round and not rd else ""
+            if e.cancelled:
+                right = '<span class="ha">Off</span>'
+            elif e.score:
+                us, them = e.score
+                right = f'<span class="res">{_h(us)}–{_h(them)}</span>'
+            else:
+                right = f'<span class="ha">{"Home" if e.side == "home" else "Away"}</span>'
+            rows.append(f"""  <li class="{' '.join(c for c in cls if c)}">
+    <span class="rd" aria-label="Round {_h(rd)}">{_h(rd)}</span>
+    <span><span class="opp">{_h(e.opponent)}</span><span class="meta">{_h(when)}{extra}<br>{_h(e.ground)}</span></span>
+    {right}
+  </li>""")
+        out.append(f"""<section aria-labelledby="season-{slug}">
+  <h2 class="sec" id="season-{slug}">The {year} season</h2>
+  <ol class="fixtures">
+{chr(10).join(rows)}
+  </ol>
+</section>""")
+    elif events is not None:
+        out.append('<section><p class="empty">The draw isn\'t out yet. Subscribe now and the games will '
+                   'appear in your calendar as soon as they\'re published.</p></section>')
+    return "\n".join(out)
+
+
+def write_index(site: dict, teams: list[Team], games: dict[str, list[Event]] | None = None,
+                now: datetime | None = None) -> None:
+    now = now or datetime.now(timezone.utc)
+    games = games or {}
     base = (site.get("base_url") or "").rstrip("/") + "/"
-    rows = []
-    for t in teams:
-        https = base + t.file
-        webcal = re.sub(r"^https?://", "webcal://", https)
-        links = [
-            ("apple", "Apple Calendar", webcal),
-            ("google", "Google Calendar", "https://calendar.google.com/calendar/render?" + urlencode({"cid": webcal})),
-            ("outlook", "Outlook (personal)",
-             "https://outlook.live.com/calendar/0/addfromweb?" + urlencode({"url": https, "name": t.name})),
-            ("outlook", "Outlook (work / school)",
-             "https://outlook.office.com/calendar/0/addfromweb?" + urlencode({"url": https, "name": t.name})),
-        ]
-        buttons = "".join(f'<a class="btn {cls}" href="{html.escape(href)}" target="_blank" rel="noopener">{label}</a>'
-                          for cls, label, href in links)
-        rows.append(f'<li><span>{html.escape(t.name)}</span><div class="btns">{buttons}</div>'
-                    f'<label>Or copy the link into any calendar app:</label>'
-                    f'<input readonly value="{html.escape(https)}" onclick="this.select()"></li>')
-    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Team calendars</title>
-<style>body{{font:16px/1.5 -apple-system,system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#1d1d1f}}
-h1{{font-size:24px}}ul{{list-style:none;padding:0}}li{{padding:16px 0;border-bottom:1px solid #e5e5e7;display:grid;gap:8px}}
-span{{font-weight:600;font-size:18px}}.btns{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
-.btn{{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;text-align:center;font-size:15px}}
-.apple{{background:#1d1d1f}}.google{{background:#1a73e8}}.outlook{{background:#0f6cbd}}
-label{{font-size:13px;color:#6e6e73}}
-input{{font:13px ui-monospace,monospace;padding:6px;border:1px solid #d2d2d7;border-radius:6px;color:#6e6e73}}
-p{{color:#6e6e73;font-size:14px}}</style></head><body><h1>Team calendars</h1>
-<p>Pick your calendar app to subscribe. Changes in Dribl show up automatically: within a few hours
-in Apple and Outlook, and within about a day in Google.</p>
-<p>Google: open this page on a computer, or add it on calendar.google.com, because the Google phone app can't subscribe.</p>
-<ul>{''.join(rows)}</ul></body></html>
-"""
+    many = len(teams) > 1
+    heading = site.get("title") or (teams[0].name if len(teams) == 1 else "Team calendars")
+    lede = site.get("intro") or ""
+    if not lede and len(teams) == 1 and games.get(teams[0].file):
+        g = games[teams[0].file]
+        comp = next((e.competition for e in g if e.competition), "")
+        year = min(e.start for e in g).astimezone(SYDNEY).year
+        lede = (f"All {len(g)} games of the {year} {comp} season, in your own calendar. "
+                f"When the draw changes, your calendar changes with it.")
+    lede = lede or "Every game in your own calendar. When the draw changes, your calendar changes with it."
+    body = "\n".join(_team_block(t, games.get(t.file), base, many, now) for t in teams)
+    page = PAGE.substitute(title=_h(heading), heading=_h(heading), lede=_h(lede), body=body)
     (DOCS / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -377,6 +572,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     DOCS.mkdir(exist_ok=True)
     offline = json.loads(Path(args.from_json).read_text()) if args.from_json else None
     failures = 0
+    games: dict[str, list[Event]] = {}
     for team in teams:
         if not team.active:
             print(f"- {team.name}: inactive, feed left as is")
@@ -397,8 +593,11 @@ def cmd_build(args: argparse.Namespace) -> int:
                 continue
             if not fixtures:
                 # Never blank a working calendar because Dribl had a hiccup.
+                # ...but fail the run, so a blocked or broken Dribl fetch gets noticed.
                 print(f"! {team.name}: Dribl returned no fixtures; keeping the existing feed", file=sys.stderr)
+                failures += 1
                 continue
+            games[team.file] = events
             changed = write_if_changed(DOCS / team.file, build_ics(events, team))
             upcoming = sum(e.start > datetime.now(timezone.utc) for e in events)
             print(f"{'*' if changed else '='} {team.name}: {len(events)} games ({upcoming} upcoming) "
@@ -406,7 +605,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         except Exception as exc:  # keep going for other teams, but fail the run
             failures += 1
             print(f"! {team.name}: {exc}", file=sys.stderr)
-    write_index(site, [t for t in teams])
+    write_index(site, teams, games)
     return 1 if failures else 0
 
 
