@@ -13,7 +13,9 @@
 # Optional
 #   duration       Calendar block length in minutes (default 90)
 #   alert_minutes  Reminder before kick-off, 0 = none
-#   title_style    "opponent" -> "⚽ v Sydney Olympic FC (H)"   |   "full" -> "Home v Away"
+#   title_style    "both"     -> "Illawarra Stingrays v Sydney Olympic FC (H)"
+#                  "opponent" -> "⚽ v Sydney Olympic FC (H)"
+#                  "full"     -> "Illawarra Stingrays v Sydney Olympic FC"
 #   strip          Text to remove from team names in titles
 #   active         false = stop fetching but keep the feed online (end of season)
 #
@@ -35,6 +37,6 @@ club = "Bjman55NRq"
 league = "4KLpo2xDKq"
 duration = 80
 alert_minutes = 0
-title_style = "opponent"
+title_style = "both"
 strip = [" U15 Female"]
 active = true

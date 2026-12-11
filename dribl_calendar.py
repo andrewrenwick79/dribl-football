@@ -51,7 +51,7 @@ class Team:
     team_name: str = ""       # or: case-insensitive text that appears in the team's name
     duration: int = 90        # minutes
     alert_minutes: int = 0    # 0 = no alert
-    title_style: str = "opponent"   # "opponent" -> "⚽ v Corrimal (H)", "full" -> "Home v Away"
+    title_style: str = "both"   # "both" -> "Home v Away (H)", "opponent" -> "⚽ v Away (H)", "full" -> "Home v Away"
     strip: list[str] = field(default_factory=list)  # text to remove from team names in titles
     active: bool = True
 
@@ -236,6 +236,9 @@ def to_event(fx: dict, team: Team) -> Event | None:
             except (TypeError, ValueError):
                 res = ""
             summary += f"  {res}{us}-{them}"
+    elif team.title_style == "both" and (team.team or team.team_name):
+        # "Illawarra Stingrays v Sydney Olympic FC (H)", score in home-away order once played
+        summary = f"{home} v {away} ({'H' if side == 'home' else 'A'})" + (f"  {hs}-{as_}" if played else "")
     else:
         summary = f"{home} v {away}" + (f"  {hs}-{as_}" if played else "")
     if cancelled:
