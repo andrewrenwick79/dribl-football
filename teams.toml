@@ -1,0 +1,38 @@
+# One [[team]] block per calendar. Add as many as you like (one per kid / team).
+#
+# Required
+#   name       Calendar name shown in your calendar app
+#   file       Feed file name -> https://<you>.github.io/<repo>/<file>
+#   dribl_url  Easiest: the team's page link from the match centre, e.g.
+#                https://competitions.footballnsw.com.au/team?id=XXXX&tenant=YYYY
+#              (season and competition are worked out automatically).
+#              Or a fixtures page link filtered by season + club, e.g.
+#                https://xxx.dribl.com/fixtures/?season=XXXX&club=YYYY
+#              plus team = "..." or team_name = "..." to pick the team.
+#
+# Optional
+#   duration       Calendar block length in minutes (default 90)
+#   alert_minutes  Reminder before kick-off, 0 = none
+#   title_style    "opponent" -> "⚽ v Sydney Olympic FC (H)"   |   "full" -> "Home v Away"
+#   strip          Text to remove from team names in titles
+#   active         false = stop fetching but keep the feed online (end of season)
+#
+# New season: the team gets a new page link in Dribl. Paste it into dribl_url and keep
+# the same `file`, so everyone's existing subscription carries on.
+
+[site]
+# Your GitHub Pages address (used to build the one-tap subscribe page)
+base_url = "https://andrewrenwick79.github.io/dribl-football/"
+
+[[team]]
+name = "Illawarra Stingrays U15 Girls"
+file = "stingrays-u15-girls.ics"
+dribl_url = "https://competitions.footballnsw.com.au/team?id=2KpplEnPKY&tenant=1RwNlWemjr"
+# Club + league narrow the download to just this team's age group (one request instead of ~25)
+club = "Bjman55NRq"
+league = "4KLpo2xDKq"
+duration = 80
+alert_minutes = 0
+title_style = "opponent"
+strip = [" U15 Female"]
+active = true

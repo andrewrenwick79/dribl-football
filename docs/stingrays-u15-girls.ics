@@ -1,0 +1,453 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//dribl-calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Illawarra Stingrays U15 Girls
+X-WR-TIMEZONE:Australia/Sydney
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:MNGJEk3jpm@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270306T225500Z
+DTEND:20270307T001500Z
+SUMMARY:⚽ v Sydney Olympic FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Sydney Olympic FC\nRound: Round 1\nCompet
+ ition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://com
+ petitions.footballnsw.com.au/matchcentre?m=8NO5vrbE1d
+URL:https://competitions.footballnsw.com.au/matchcentre?m=8NO5vrbE1d
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:pmvvEgMn5m@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270313T225500Z
+DTEND:20270314T001500Z
+SUMMARY:⚽ v Blacktown City FC (A)
+LOCATION:The Ponds Stadium – Main - (Synthetic)
+GEO:-33.709467;150.914611
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Ponds
+  Stadium – Main - (Synthetic)":geo:-33.709467,150.914611
+DESCRIPTION:Blacktown City FC v Illawarra Stingrays\nRound: Round 2\nCompet
+ ition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main - (Synthetic
+ )\nhttps://competitions.footballnsw.com.au/matchcentre?m=gdM6QrlbBm
+URL:https://competitions.footballnsw.com.au/matchcentre?m=gdM6QrlbBm
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:8NO5vRQlbd@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270320T225500Z
+DTEND:20270321T001500Z
+SUMMARY:⚽ v Marconi Stallions FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Marconi Stallions FC\nRound: Round 3\nCom
+ petition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://
+ competitions.footballnsw.com.au/matchcentre?m=2Kp0PQ4voK
+URL:https://competitions.footballnsw.com.au/matchcentre?m=2Kp0PQ4voK
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:vmZp0AexLK@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270327T225500Z
+DTEND:20270328T001500Z
+SUMMARY:⚽ v Blacktown Spartans FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Blacktown Spartans FC\nRound: Round 4\nCo
+ mpetition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps:/
+ /competitions.footballnsw.com.au/matchcentre?m=pmvvEOVprm
+URL:https://competitions.footballnsw.com.au/matchcentre?m=pmvvEOVprm
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:EN2p09xy3d@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270404T000500Z
+DTEND:20270404T012500Z
+SUMMARY:⚽ v SD Raiders FC (A)
+LOCATION:Cirillo Reserve – Main
+GEO:-33.917454;150.848599
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Cirillo R
+ eserve – Main":geo:-33.917454,150.848599
+DESCRIPTION:SD Raiders FC v Illawarra Stingrays\nRound: Round 5\nCompetitio
+ n: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://competi
+ tions.footballnsw.com.au/matchcentre?m=emAnErM5bN
+URL:https://competitions.footballnsw.com.au/matchcentre?m=emAnErM5bN
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:BdDbEnRo8N@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270411T003500Z
+DTEND:20270411T015500Z
+SUMMARY:⚽ v Southern Phoenix FC (A)
+LOCATION:South Nowra Football Complex – Field 1
+GEO:-34.902918;150.604593
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="South Now
+ ra Football Complex – Field 1":geo:-34.902918,150.604593
+DESCRIPTION:Southern Phoenix FC v Illawarra Stingrays\nRound: Round 6\nComp
+ etition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 1\nhttps:
+ //competitions.footballnsw.com.au/matchcentre?m=am14R3Z2Ad
+URL:https://competitions.footballnsw.com.au/matchcentre?m=am14R3Z2Ad
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:nmYnRL9bbN@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270418T012500Z
+DTEND:20270418T024500Z
+SUMMARY:⚽ v Inter Lions FC (A)
+LOCATION:Majors Bay Reserve – Field 1 - (Synthetic)
+GEO:-33.845793;151.099745
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Majors Ba
+ y Reserve – Field 1 - (Synthetic)":geo:-33.845793,151.099745
+DESCRIPTION:Inter Lions FC v Illawarra Stingrays\nRound: Round 7\nCompetiti
+ on: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 1 - (Synthetic
+ )\nhttps://competitions.footballnsw.com.au/matchcentre?m=ld453jxJOm
+URL:https://competitions.footballnsw.com.au/matchcentre?m=ld453jxJOm
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:OmepqYMEjd@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270425T005500Z
+DTEND:20270425T021500Z
+SUMMARY:⚽ v Central Coast Mariners FC (A)
+LOCATION:Pluim Park – Field 2
+GEO:-33.379274;151.375789
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Pluim Par
+ k – Field 2":geo:-33.379274,151.375789
+DESCRIPTION:Central Coast Mariners FC v Illawarra Stingrays\nRound: Round 8
+ \nCompetition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 2\n
+ https://competitions.footballnsw.com.au/matchcentre?m=EN2p0o3eld
+URL:https://competitions.footballnsw.com.au/matchcentre?m=EN2p0o3eld
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:gdM6Q9plbm@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270501T235500Z
+DTEND:20270502T011500Z
+SUMMARY:⚽ v Western City Rangers FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Western City Rangers FC\nRound: Round 9\n
+ Competition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps
+ ://competitions.footballnsw.com.au/matchcentre?m=2Kp0PQ4D8K
+URL:https://competitions.footballnsw.com.au/matchcentre?m=2Kp0PQ4D8K
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:bd9p2xZPlK@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270509T010500Z
+DTEND:20270509T022500Z
+SUMMARY:⚽ v Bankstown City FC (A)
+LOCATION:Jensen Park – Field 1 - (Synthetic)
+GEO:-33.883413;151.016767
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Jensen Pa
+ rk – Field 1 - (Synthetic)":geo:-33.883413,151.016767
+DESCRIPTION:Bankstown City FC v Illawarra Stingrays\nRound: Round 10\nCompe
+ tition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 1 - (Synth
+ etic)\nhttps://competitions.footballnsw.com.au/matchcentre?m=vmZp0kj5bK
+URL:https://competitions.footballnsw.com.au/matchcentre?m=vmZp0kj5bK
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:1K3pzeXEBd@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270515T235500Z
+DTEND:20270516T011500Z
+SUMMARY:⚽ v Camden Tigers FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Camden Tigers FC\nRound: Round 11\nCompet
+ ition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://com
+ petitions.footballnsw.com.au/matchcentre?m=lNbJPRyMwN
+URL:https://competitions.footballnsw.com.au/matchcentre?m=lNbJPRyMwN
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:am14RVOvrd@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270522T235500Z
+DTEND:20270523T011500Z
+SUMMARY:⚽ v Sutherland Sharks FC (A)
+LOCATION:Seymour Shaw – (Synthetic)
+GEO:-34.030288;151.102214
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Seymour S
+ haw – (Synthetic)":geo:-34.030288,151.102214
+DESCRIPTION:Sutherland Sharks FC v Illawarra Stingrays\nRound: Round 12\nCo
+ mpetition: FNSW Girls' Youth League Two\nLeague: U15\nField: (Synthetic)\n
+ https://competitions.footballnsw.com.au/matchcentre?m=pN6RxzbG0N
+URL:https://competitions.footballnsw.com.au/matchcentre?m=pN6RxzbG0N
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:8NO5vRZkBd@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270529T235500Z
+DTEND:20270530T011500Z
+SUMMARY:⚽ v Nepean FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Nepean FC\nRound: Round 13\nCompetition: 
+ FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://competitio
+ ns.footballnsw.com.au/matchcentre?m=MNGJErDkBm
+URL:https://competitions.footballnsw.com.au/matchcentre?m=MNGJErDkBm
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:bd9p2x78RK@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270606T000000Z
+DTEND:20270606T012000Z
+SUMMARY:⚽ v Sydney Olympic FC (A)
+LOCATION:Peter Moore Field – Field 1
+GEO:-33.915672;151.096541
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Peter Moo
+ re Field – Field 1":geo:-33.915672,151.096541
+DESCRIPTION:Sydney Olympic FC v Illawarra Stingrays\nRound: Round 14\nCompe
+ tition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 1\nhttps:/
+ /competitions.footballnsw.com.au/matchcentre?m=Pmj2PWrgBm
+URL:https://competitions.footballnsw.com.au/matchcentre?m=Pmj2PWrgBm
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:am14RV6xAd@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270612T235500Z
+DTEND:20270613T011500Z
+SUMMARY:⚽ v Blacktown City FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Blacktown City FC\nRound: Round 15\nCompe
+ tition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://co
+ mpetitions.footballnsw.com.au/matchcentre?m=EN2p0o3r7d
+URL:https://competitions.footballnsw.com.au/matchcentre?m=EN2p0o3r7d
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:OmepqYeX7d@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270620T000000Z
+DTEND:20270620T012000Z
+SUMMARY:⚽ v Marconi Stallions FC (A)
+LOCATION:Marconi Stadium – Field 2 - (Synthetic)
+GEO:-33.863485;150.880366
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Marconi S
+ tadium – Field 2 - (Synthetic)":geo:-33.863485,150.880366
+DESCRIPTION:Marconi Stallions FC v Illawarra Stingrays\nRound: Round 16\nCo
+ mpetition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 2 - (Sy
+ nthetic)\nhttps://competitions.footballnsw.com.au/matchcentre?m=1K3pzxo97d
+URL:https://competitions.footballnsw.com.au/matchcentre?m=1K3pzxo97d
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:BdDbEn4WxN@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270626T235500Z
+DTEND:20270627T011500Z
+SUMMARY:⚽ v Blacktown Spartans FC (A)
+LOCATION:Blacktown Football Park – Field 1 (Synthetic)
+GEO:-33.773773;150.856606
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Blacktown
+  Football Park – Field 1 (Synthetic)":geo:-33.773773,150.856606
+DESCRIPTION:Blacktown Spartans FC v Illawarra Stingrays\nRound: Round 17\nC
+ ompetition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 1 (Syn
+ thetic)\nhttps://competitions.footballnsw.com.au/matchcentre?m=ld453jx7Bm
+URL:https://competitions.footballnsw.com.au/matchcentre?m=ld453jx7Bm
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:vmZp0AQYGK@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270703T235500Z
+DTEND:20270704T011500Z
+SUMMARY:⚽ v SD Raiders FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v SD Raiders FC\nRound: Round 18\nCompetiti
+ on: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://compet
+ itions.footballnsw.com.au/matchcentre?m=4KLlDrkoRK
+URL:https://competitions.footballnsw.com.au/matchcentre?m=4KLlDrkoRK
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:EN2p097WEd@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270711T003500Z
+DTEND:20270711T015500Z
+SUMMARY:⚽ v Southern Phoenix FC (A)
+LOCATION:South Nowra Football Complex – Field 1
+GEO:-34.902918;150.604593
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="South Now
+ ra Football Complex – Field 1":geo:-34.902918,150.604593
+DESCRIPTION:Southern Phoenix FC v Illawarra Stingrays\nRound: Round 19\nCom
+ petition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 1\nhttps
+ ://competitions.footballnsw.com.au/matchcentre?m=am14R3ZyXd
+URL:https://competitions.footballnsw.com.au/matchcentre?m=am14R3ZyXd
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:4KLlDVeJGK@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270717T235500Z
+DTEND:20270718T011500Z
+SUMMARY:⚽ v Inter Lions FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Inter Lions FC\nRound: Round 20\nCompetit
+ ion: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://compe
+ titions.footballnsw.com.au/matchcentre?m=gdM6Qrl72m
+URL:https://competitions.footballnsw.com.au/matchcentre?m=gdM6Qrl72m
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:jdywEQO6bN@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270724T235500Z
+DTEND:20270725T011500Z
+SUMMARY:⚽ v Central Coast Mariners FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Central Coast Mariners FC\nRound: Round 2
+ 1\nCompetition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nht
+ tps://competitions.footballnsw.com.au/matchcentre?m=4KLlDrkOoK
+URL:https://competitions.footballnsw.com.au/matchcentre?m=4KLlDrkOoK
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:EN2p09712d@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270801T000000Z
+DTEND:20270801T012000Z
+SUMMARY:⚽ v Western City Rangers FC (A)
+LOCATION:Popondetta Park – Field 2 - (Synthetic)
+GEO:-33.740791;150.808532
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Popondett
+ a Park – Field 2 - (Synthetic)":geo:-33.740791,150.808532
+DESCRIPTION:Western City Rangers FC v Illawarra Stingrays\nRound: Round 22\
+ nCompetition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 2 - 
+ (Synthetic)\nhttps://competitions.footballnsw.com.au/matchcentre?m=BdDbErv
+ x4N
+URL:https://competitions.footballnsw.com.au/matchcentre?m=BdDbErvx4N
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:PmrGPWDzPN@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270807T235500Z
+DTEND:20270808T011500Z
+SUMMARY:⚽ v Bankstown City FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Bankstown City FC\nRound: Round 23\nCompe
+ tition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps://co
+ mpetitions.footballnsw.com.au/matchcentre?m=gdM6Qre6pm
+URL:https://competitions.footballnsw.com.au/matchcentre?m=gdM6Qre6pm
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:MNGJEkOAbm@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270814T235500Z
+DTEND:20270815T011500Z
+SUMMARY:⚽ v Camden Tigers FC (A)
+LOCATION:Ron Dine Memorial Reserve - Carbiz Stadium – Field 1
+GEO:-34.081484;150.688192
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Ron Dine 
+ Memorial Reserve - Carbiz Stadium – Field 1":geo:-34.081484,150.688192
+DESCRIPTION:Camden Tigers FC v Illawarra Stingrays\nRound: Round 24\nCompet
+ ition: FNSW Girls' Youth League Two\nLeague: U15\nField: Field 1\nhttps://
+ competitions.footballnsw.com.au/matchcentre?m=8NO5vr0akd
+URL:https://competitions.footballnsw.com.au/matchcentre?m=8NO5vr0akd
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:nmYnRLDGyN@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270821T235500Z
+DTEND:20270822T011500Z
+SUMMARY:⚽ v Sutherland Sharks FC (H)
+LOCATION:The Pond - Lakelands Oval\, Dapto – Main
+GEO:-34.50231;150.796707
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="The Pond 
+ - Lakelands Oval, Dapto – Main":geo:-34.50231,150.796707
+DESCRIPTION:Illawarra Stingrays v Sutherland Sharks FC\nRound: Round 25\nCo
+ mpetition: FNSW Girls' Youth League Two\nLeague: U15\nField: Main\nhttps:/
+ /competitions.footballnsw.com.au/matchcentre?m=BdDbErvWJN
+URL:https://competitions.footballnsw.com.au/matchcentre?m=BdDbErvWJN
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:8NO5vRZRnd@dribl-calendar
+DTSTAMP:20261211T054137Z
+DTSTART:20270829T000000Z
+DTEND:20270829T012000Z
+SUMMARY:⚽ v Nepean FC (A)
+LOCATION:Jamison Park – Field 6 (Synthetic)
+GEO:-33.76506;150.691565
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-APPLE-RADIUS=150;X-TITLE="Jamison P
+ ark – Field 6 (Synthetic)":geo:-33.76506,150.691565
+DESCRIPTION:Nepean FC v Illawarra Stingrays\nRound: Round 26\nCompetition: 
+ FNSW Girls' Youth League Two\nLeague: U15\nField: Field 6 (Synthetic)\nhtt
+ ps://competitions.footballnsw.com.au/matchcentre?m=pmvvEOZ5om
+URL:https://competitions.footballnsw.com.au/matchcentre?m=pmvvEOZ5om
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
